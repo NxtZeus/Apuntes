@@ -90,7 +90,7 @@ body.home{grid-template-columns:1fr}.home nav{display:none}.home main{margin:0 a
 <a href="#c-examen">8. Chuleta de examen</a>
 </div>
 <div id="n-par-ej" hidden><a href="#e-arq">Act. 2 Arquitecturas</a><a href="#e-par">Act. 3 (PAR)</a><a href="#e-a4">Act. 4 Arquitecturas 2</a><a href="#e-enl">Act. 1 Capa de enlace</a><a href="#e-cab">Act. 2 Cables</a><a href="#e-fis">Act. 2 Nivel físico</a><a href="#e-sw">Práctica 3 Switch</a><a href="#e-wsh">Wireshark</a><a href="#e-cest">Cableado estructurado</a><a href="#e-rep">Repaso 1-3</a></div>
-<div id="n-iso-corto" hidden><a href="#ic-1">1. Conceptos</a><a href="#ic-2">2. Windows: archivos</a><a href="#ic-3">3. Linux: archivos</a><a href="#ic-4">4. Windows: terminal</a><a href="#ic-5">5. Linux: terminal</a><a href="#ic-6">6. Permisos</a><a href="#ic-7">7. Estructura</a><a href="#ic-8">8. Discos</a></div><div id="n-iso-largo" hidden><a href="#il-1">1. Conceptos</a><a href="#il-2">2. Windows: archivos</a><a href="#il-3">3. Linux: archivos</a><a href="#il-4">4. Windows: terminal</a><a href="#il-5">5. Linux: terminal</a><a href="#il-6">6. Permisos</a><a href="#il-7">7. Estructura</a><a href="#il-8">8. Discos</a></div><div id="n-iso-ej" hidden><a href="#ie-1">Criterio A · Bloque Windows</a><a href="#ie-2">Criterio A · Bloque Linux</a><a href="#ie-3">B · Explorador</a><a href="#ie-4">B · CMD y PowerShell</a><a href="#ie-5">B · Ubuntu 1</a><a href="#ie-6">B · Ubuntu 2</a><a href="#ie-7">C · Windows</a><a href="#ie-8">C · Linux</a><a href="#ie-9">D · Windows 11 (15)</a><a href="#ie-10">D · Discos dinámicos</a><a href="#ie-11">D · Ubuntu (misiones)</a></div>
+<div id="n-iso-corto" hidden><a href="#ic-1">1. Conceptos</a><a href="#ic-2">2. Windows: archivos</a><a href="#ic-3">3. Linux: archivos</a><a href="#ic-4">4. Windows: terminal</a><a href="#ic-5">5. Linux: terminal</a><a href="#ic-6">6. Permisos</a><a href="#ic-7">7. Estructura</a><a href="#ic-8">8. Discos</a><a href="#ic-9">9. RAID</a></div><div id="n-iso-largo" hidden><a href="#il-1">1. Conceptos</a><a href="#il-2">2. Windows: archivos</a><a href="#il-3">3. Linux: archivos</a><a href="#il-4">4. Windows: terminal</a><a href="#il-5">5. Linux: terminal</a><a href="#il-6">6. Permisos</a><a href="#il-7">7. Estructura</a><a href="#il-8">8. Discos</a><a href="#il-9">9. RAID</a></div><div id="n-iso-ej" hidden><a href="#ie-1">Criterio A · Bloque Windows</a><a href="#ie-2">Criterio A · Bloque Linux</a><a href="#ie-3">B · Explorador</a><a href="#ie-4">B · CMD y PowerShell</a><a href="#ie-5">B · Ubuntu 1</a><a href="#ie-6">B · Ubuntu 2</a><a href="#ie-7">C · Windows</a><a href="#ie-8">C · Linux</a><a href="#ie-9">D · Windows 11 (15)</a><a href="#ie-10">D · Discos dinámicos</a><a href="#ie-11">D · Ubuntu (misiones)</a><a href="#ie-12">E · Windows (RAID 1)</a><a href="#ie-13">E · Ubuntu (RAID)</a></div>
 </nav>
 <main>
 <div id="v-home" hidden>
@@ -102,7 +102,7 @@ body.home{grid-template-columns:1fr}.home nav{display:none}.home main{margin:0 a
 </div>
 <h2 class="tri">2.º trimestre</h2>
 <div class="cards">
-<button class="card" data-s="iso"><b>ISO</b><span>Implantación de Sistemas Operativos</span><small>Sistemas de archivos, Windows y Linux, discos · Criterios A, B, C y D</small></button>
+<button class="card" data-s="iso"><b>ISO</b><span>Implantación de Sistemas Operativos</span><small>Sistemas de archivos, Windows y Linux, discos y RAID · Criterios A, B, C, D y E</small></button>
 </div>
 </div>
 <div id="v-par-largo">
@@ -820,7 +820,7 @@ T568B: B/Naranja, Naranja, B/Verde, Azul, B/Azul, Verde, B/Marrón, Marrón.</p>
 </div>
 <div id="v-iso-corto" hidden>
 <h1>ISO · Resumen corto</h1>
-<p class="sub">Implantación de Sistemas Operativos · Criterios A, B, C y D</p>
+<p class="sub">Implantación de Sistemas Operativos · Criterios A, B, C, D y E</p>
 <section id="ic-1"><h2>1. Sistema de archivos: conceptos</h2>
 <ul>
 <li><b>Qué es:</b> estructuras y reglas con las que el SO organiza, guarda, localiza y recupera la información de un dispositivo, ocultando los detalles físicos.</li>
@@ -1011,10 +1011,52 @@ T568B: B/Naranja, Naranja, B/Verde, Azul, B/Azul, Verde, B/Marrón, Marrón.</p>
 <li><b>Antes de reiniciar:</b> <code>sudo cp /etc/fstab /etc/fstab.bak</code> → <code>sudoedit /etc/fstab</code> → <code>sudo findmnt --verify</code> → <code>sudo mount -a</code>. Swap activa: <code>swapon --show</code>.</li>
 </ul>
 </section>
+<section id="ic-9"><h2>9. RAID y redundancia</h2>
+<h3>Qué es RAID</h3>
+<ul>
+<li><b>RAID</b> (<i>Redundant Array of Independent Disks</i>) combina varios discos físicos para que el SO los vea como una sola unidad lógica, con el fin de mejorar el <b>rendimiento</b>, la <b>disponibilidad</b> y/o la <b>redundancia</b>.</li>
+<li><b>RAID no sustituye a las copias de seguridad:</b> un borrado accidental, un ransomware o un fallo que afecte a varios discos puede destruir los datos de todo el conjunto.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Nivel</th><th>Mín. discos</th><th>Capacidad útil</th><th>Tolera</th><th>Cómo es, ventajas e inconvenientes</th></tr>
+<tr><td>RAID 0 (<i>striping</i>)</td><td>2</td><td>Suma de todos los discos</td><td>Nada: si cae 1 disco, se pierde todo</td><td>Reparte bloques alternando entre discos. Máximo rendimiento secuencial y 100 % de aprovechamiento, pero cero protección.</td></tr>
+<tr><td>RAID 1 (<i>mirroring</i>)</td><td>2</td><td>1 disco (con discos iguales)</td><td>1 disco</td><td>Duplica todos los bloques en ambos discos. Lecturas rápidas y reconstrucción (<i>rebuild</i>) sencilla al sustituir el disco averiado. Se pierde el 50 % de la capacidad.</td></tr>
+<tr><td>RAID 5 (paridad distribuida)</td><td>3</td><td>Suma total menos 1 disco (n − 1)</td><td>1 disco</td><td><i>Striping</i> con paridad XOR rotatoria entre todos los discos. Buen equilibrio entre capacidad, lectura y seguridad; escrituras y reconstrucción más lentas. Si falla un 2.º disco durante la reconstrucción, se pierde el array.</td></tr>
+</table></div>
+<p><b>Paridad XOR (RAID 5):</b> bit a bit, si los dos bits son iguales da <code>0</code> (<code>0^0=0</code>, <code>1^1=0</code>) y si son distintos da <code>1</code>. Ejemplo: <code>1010 XOR 1100 = 0110</code>. Si falla un disco, el bloque perdido se reconstruye con XOR entre los bloques que quedan y la paridad.</p>
+<h3>Windows: Espacios de almacenamiento</h3>
+<ul>
+<li><b>Requisitos:</b> al menos 2 discos de datos vacíos (además del disco del SO), mejor del mismo tamaño y sin volúmenes (bórralos antes en <code>diskmgmt.msc</code>).</li>
+<li><b>Herramienta:</b> Panel de control → Administrar espacios de almacenamiento → Crear un nuevo grupo y espacios de almacenamiento.</li>
+<li><b>Resistencia:</b> <b>Simple</b> (sin resistencia, suma capacidades, como RAID 0) · <b>Reflejo doble</b> (2 copias, mín. 2 discos, como RAID 1) · <b>Reflejo triple</b> (3 copias, mín. 3 discos) · <b>Paridad</b> (datos + paridad, mín. 3 discos, como RAID 5).</li>
+<li><b>Añadir disco:</b> conectarlo sin inicializar → Cambiar configuración → Agregar unidades (marca <i>Optimizar el uso de la unidad</i> para redistribuir los datos).</li>
+<li><b>Quitar disco con seguridad:</b> Preparar para su eliminación → esperar a <i>Listo para quitar</i> → Quitar → Quitar unidad. El disco queda libre y sin asignar en Administración de discos.</li>
+</ul>
+<h3>Ubuntu 26.04: <code>mdadm</code></h3>
+<ul>
+<li><b>Instalar:</b> <code>sudo apt update && sudo apt install mdadm rsync initramfs-tools</code>. Identifica los discos por tamaño, modelo o ID y no solo por <code>/dev/sdb</code>: <code>lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINTS</code> · <code>sudo fdisk -l</code> · <code>df -hT</code>.</li>
+<li><b>Particionar en GPT</b> (<code>sudo fdisk /dev/sdX</code>): <code>g</code> tabla GPT → <code>n</code> partición con todo el espacio → <code>t</code> tipo <b>Linux RAID</b> (código <b>43</b> en <code>fdisk</code>, <code>fd00</code> en <code>gdisk</code>; no confundir con el <code>fd</code> de MBR) → <code>p</code> revisar → <code>w</code> guardar. Después <code>sudo partprobe</code> para que el kernel relea las tablas.</li>
+<li><b>Crear el RAID:</b><br>
+RAID 0: <code>sudo mdadm --create /dev/md0 --level=0 --raid-devices=2 /dev/sdb1 /dev/sdc1</code><br>
+RAID 1: <code>sudo mdadm --create /dev/md1 --level=1 --raid-devices=2 /dev/sdb1 /dev/sdc1</code><br>
+RAID 5: <code>sudo mdadm --create /dev/md2 --level=5 --raid-devices=3 /dev/sdb1 /dev/sdc1 /dev/sdd1</code></li>
+<li><b>Estado y sincronización:</b> <code>cat /proc/mdstat</code> · <code>sudo mdadm --detail /dev/mdX</code>.</li>
+<li><b>Formatear:</b> <code>sudo mkfs.ext4 -L ETIQUETA /dev/mdX</code> (por ejemplo <code>RAID0_DATOS</code>, <code>RAID1_DATOS</code>, <code>RAID5_DATOS</code>).</li>
+<li><b>Montar:</b> <code>sudo mkdir -p /mnt/raid_datos && sudo mount /dev/mdX /mnt/raid_datos</code>. Para que sea persistente, en <code>/etc/fstab</code> se usa el <b>UUID de <code>/dev/mdX</code></b> y no el de las particiones miembro: <code>UUID=... /mnt/raid_datos ext4 defaults,nofail 0 2</code>. Valida con <code>sudo mount -a</code>, <code>findmnt /mnt/raid_datos</code> y <code>df -hT</code>. Para dar acceso al usuario: <code>sudo chown usuario:usuario /mnt/raid_datos && sudo chmod 755 /mnt/raid_datos</code>.</li>
+<li><b>Eliminar un RAID del todo:</b>
+<ol>
+<li>Desmontar: <code>sudo umount /mnt/raid_datos</code>.</li>
+<li>Quitar o comentar la línea de <code>/etc/fstab</code> y la entrada <code>ARRAY</code> de <code>/etc/mdadm/mdadm.conf</code>.</li>
+<li>Detener el array: <code>sudo mdadm --stop /dev/mdX</code> (comprobar con <code>cat /proc/mdstat</code>).</li>
+<li>Limpiar los metadatos en <b>cada partición miembro</b>: <code>sudo mdadm --zero-superblock /dev/sdb1 /dev/sdc1 ...</code></li>
+<li>Actualizar el arranque: <code>sudo update-initramfs -u</code> y verificar con <code>lsblk</code> y <code>mdadm --detail --scan</code>.</li>
+</ol></li>
+</ul>
+</section>
 </div>
 <div id="v-iso-largo" hidden>
 <h1>ISO · Resumen explicado</h1>
-<p class="sub">Implantación de Sistemas Operativos · Criterios A, B, C y D</p>
+<p class="sub">Implantación de Sistemas Operativos · Criterios A, B, C, D y E</p>
 <section id="il-1"><h2>1. Sistema de archivos: conceptos</h2>
 <p>El disco solo sabe guardar bytes en sectores. El <b>sistema de archivos</b> pone el orden: decide cómo se guardan los datos, cómo se nombran y cómo se encuentran después, y oculta los detalles físicos al usuario y a las aplicaciones. Debe ser rápido, aprovechar el espacio, fiable (que un corte de luz no lo estropee), seguro (control de acceso) y permitir que varios usen los archivos a la vez. Además del contenido, cada archivo tiene <b>metadatos</b>: nombre y extensión, tamaño, fechas, propietario, grupo, permisos y dónde están sus bloques.</p>
 <h3>Del disco al volumen</h3>
@@ -1209,12 +1251,55 @@ T568B: B/Naranja, Naranja, B/Verde, Azul, B/Azul, Verde, B/Marrón, Marrón.</p>
 <li><b>Antes de reiniciar:</b> <code>sudo cp /etc/fstab /etc/fstab.bak</code> → <code>sudoedit /etc/fstab</code> → <code>sudo findmnt --verify</code> → <code>sudo mount -a</code>. Swap activa: <code>swapon --show</code>.</li>
 </ul>
 </section>
+<section id="il-9"><h2>9. RAID y redundancia</h2>
+<p>RAID junta varios discos para que el sistema los vea como uno solo. Según el nivel se gana velocidad, capacidad o seguridad, pero nunca las tres cosas a la vez, así que elegir es buscar un equilibrio: RAID 0 prioriza velocidad y capacidad (sin protección), RAID 1 prioriza seguridad (pierdes la mitad) y RAID 5 busca el punto medio.</p>
+<div class="ej"><b>Ejemplo de capacidad:</b> con 3 discos de 10 GB, RAID 0 da 30 GB sin tolerancia a fallos y RAID 5 da 20 GB (n − 1) y aguanta 1 disco. Con 2 discos de 10 GB, RAID 1 da 10 GB y aguanta 1 disco.<br><b>Ejemplo de paridad:</b> con los bloques <code>1010</code> y <code>1100</code>, la paridad es <code>0110</code>. Si se pierde el <code>1100</code>, se recupera con <code>1010 XOR 0110 = 1100</code>.</div><h3>Qué es RAID</h3>
+<ul>
+<li><b>RAID</b> (<i>Redundant Array of Independent Disks</i>) combina varios discos físicos para que el SO los vea como una sola unidad lógica, con el fin de mejorar el <b>rendimiento</b>, la <b>disponibilidad</b> y/o la <b>redundancia</b>.</li>
+<li><b>RAID no sustituye a las copias de seguridad:</b> un borrado accidental, un ransomware o un fallo que afecte a varios discos puede destruir los datos de todo el conjunto.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Nivel</th><th>Mín. discos</th><th>Capacidad útil</th><th>Tolera</th><th>Cómo es, ventajas e inconvenientes</th></tr>
+<tr><td>RAID 0 (<i>striping</i>)</td><td>2</td><td>Suma de todos los discos</td><td>Nada: si cae 1 disco, se pierde todo</td><td>Reparte bloques alternando entre discos. Máximo rendimiento secuencial y 100 % de aprovechamiento, pero cero protección.</td></tr>
+<tr><td>RAID 1 (<i>mirroring</i>)</td><td>2</td><td>1 disco (con discos iguales)</td><td>1 disco</td><td>Duplica todos los bloques en ambos discos. Lecturas rápidas y reconstrucción (<i>rebuild</i>) sencilla al sustituir el disco averiado. Se pierde el 50 % de la capacidad.</td></tr>
+<tr><td>RAID 5 (paridad distribuida)</td><td>3</td><td>Suma total menos 1 disco (n − 1)</td><td>1 disco</td><td><i>Striping</i> con paridad XOR rotatoria entre todos los discos. Buen equilibrio entre capacidad, lectura y seguridad; escrituras y reconstrucción más lentas. Si falla un 2.º disco durante la reconstrucción, se pierde el array.</td></tr>
+</table></div>
+<p><b>Paridad XOR (RAID 5):</b> bit a bit, si los dos bits son iguales da <code>0</code> (<code>0^0=0</code>, <code>1^1=0</code>) y si son distintos da <code>1</code>. Ejemplo: <code>1010 XOR 1100 = 0110</code>. Si falla un disco, el bloque perdido se reconstruye con XOR entre los bloques que quedan y la paridad.</p>
+<h3>Windows: Espacios de almacenamiento</h3>
+<ul>
+<li><b>Requisitos:</b> al menos 2 discos de datos vacíos (además del disco del SO), mejor del mismo tamaño y sin volúmenes (bórralos antes en <code>diskmgmt.msc</code>).</li>
+<li><b>Herramienta:</b> Panel de control → Administrar espacios de almacenamiento → Crear un nuevo grupo y espacios de almacenamiento.</li>
+<li><b>Resistencia:</b> <b>Simple</b> (sin resistencia, suma capacidades, como RAID 0) · <b>Reflejo doble</b> (2 copias, mín. 2 discos, como RAID 1) · <b>Reflejo triple</b> (3 copias, mín. 3 discos) · <b>Paridad</b> (datos + paridad, mín. 3 discos, como RAID 5).</li>
+<li><b>Añadir disco:</b> conectarlo sin inicializar → Cambiar configuración → Agregar unidades (marca <i>Optimizar el uso de la unidad</i> para redistribuir los datos).</li>
+<li><b>Quitar disco con seguridad:</b> Preparar para su eliminación → esperar a <i>Listo para quitar</i> → Quitar → Quitar unidad. El disco queda libre y sin asignar en Administración de discos.</li>
+</ul>
+<h3>Ubuntu 26.04: <code>mdadm</code></h3>
+<ul>
+<li><b>Instalar:</b> <code>sudo apt update && sudo apt install mdadm rsync initramfs-tools</code>. Identifica los discos por tamaño, modelo o ID y no solo por <code>/dev/sdb</code>: <code>lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINTS</code> · <code>sudo fdisk -l</code> · <code>df -hT</code>.</li>
+<li><b>Particionar en GPT</b> (<code>sudo fdisk /dev/sdX</code>): <code>g</code> tabla GPT → <code>n</code> partición con todo el espacio → <code>t</code> tipo <b>Linux RAID</b> (código <b>43</b> en <code>fdisk</code>, <code>fd00</code> en <code>gdisk</code>; no confundir con el <code>fd</code> de MBR) → <code>p</code> revisar → <code>w</code> guardar. Después <code>sudo partprobe</code> para que el kernel relea las tablas.</li>
+<li><b>Crear el RAID:</b><br>
+RAID 0: <code>sudo mdadm --create /dev/md0 --level=0 --raid-devices=2 /dev/sdb1 /dev/sdc1</code><br>
+RAID 1: <code>sudo mdadm --create /dev/md1 --level=1 --raid-devices=2 /dev/sdb1 /dev/sdc1</code><br>
+RAID 5: <code>sudo mdadm --create /dev/md2 --level=5 --raid-devices=3 /dev/sdb1 /dev/sdc1 /dev/sdd1</code></li>
+<li><b>Estado y sincronización:</b> <code>cat /proc/mdstat</code> · <code>sudo mdadm --detail /dev/mdX</code>.</li>
+<li><b>Formatear:</b> <code>sudo mkfs.ext4 -L ETIQUETA /dev/mdX</code> (por ejemplo <code>RAID0_DATOS</code>, <code>RAID1_DATOS</code>, <code>RAID5_DATOS</code>).</li>
+<li><b>Montar:</b> <code>sudo mkdir -p /mnt/raid_datos && sudo mount /dev/mdX /mnt/raid_datos</code>. Para que sea persistente, en <code>/etc/fstab</code> se usa el <b>UUID de <code>/dev/mdX</code></b> y no el de las particiones miembro: <code>UUID=... /mnt/raid_datos ext4 defaults,nofail 0 2</code>. Valida con <code>sudo mount -a</code>, <code>findmnt /mnt/raid_datos</code> y <code>df -hT</code>. Para dar acceso al usuario: <code>sudo chown usuario:usuario /mnt/raid_datos && sudo chmod 755 /mnt/raid_datos</code>.</li>
+<li><b>Eliminar un RAID del todo:</b>
+<ol>
+<li>Desmontar: <code>sudo umount /mnt/raid_datos</code>.</li>
+<li>Quitar o comentar la línea de <code>/etc/fstab</code> y la entrada <code>ARRAY</code> de <code>/etc/mdadm/mdadm.conf</code>.</li>
+<li>Detener el array: <code>sudo mdadm --stop /dev/mdX</code> (comprobar con <code>cat /proc/mdstat</code>).</li>
+<li>Limpiar los metadatos en <b>cada partición miembro</b>: <code>sudo mdadm --zero-superblock /dev/sdb1 /dev/sdc1 ...</code></li>
+<li>Actualizar el arranque: <code>sudo update-initramfs -u</code> y verificar con <code>lsblk</code> y <code>mdadm --detail --scan</code>.</li>
+</ol></li>
+</ul><p>Fíjate en que lo que se formatea y se monta es el array (<code>/dev/mdX</code>), no las particiones miembro, y por eso en <code>fstab</code> va el UUID del array. Y al eliminar un RAID hay que limpiar el superbloque de cada partición miembro, porque es donde <code>mdadm</code> guarda los metadatos del array.</p>
+</section>
 </div>
 <div id="v-iso-ej" hidden>
 <h1>ISO · Ejercicios</h1>
-<p class="sub">Implantación de Sistemas Operativos · Criterios A, B, C y D</p>
+<p class="sub">Implantación de Sistemas Operativos · Criterios A, B, C, D y E</p>
 <section id="ie-1"><h2>Criterio A · Bloque Windows</h2>
-<div class="note">Criterio A (20 ejercicios; el 2 y el 17 salen en Windows y en Linux) y Criterio B (Explorador 20, CMD y PowerShell 25, Ubuntu 20 + 25). Enunciados de tus archivos «sin solución» y soluciones del documento resuelto. Criterio C (Windows y Linux) y Criterio D (discos en Windows 11, discos dinámicos y Ubuntu), con enunciados y soluciones del documento.</div>
+<div class="note">Criterio A (20 ejercicios; el 2 y el 17 salen en Windows y en Linux) y Criterio B (Explorador 20, CMD y PowerShell 25, Ubuntu 20 + 25). Enunciados de tus archivos «sin solución» y soluciones del documento resuelto. Criterio C (Windows y Linux) y Criterio D (discos en Windows 11, discos dinámicos y Ubuntu) y Criterio E (RAID en Windows y Ubuntu), con enunciados y soluciones del documento.</div>
 <p class="q">Ejercicio 2. Archivos y nombres (Parte Windows). En Linux se crean dos archivos llamados <code>datos.txt</code> y <code>Datos.txt</code> dentro del mismo directorio. ¿Es posible que existan ambos archivos simultáneamente? ¿Qué ocurriría habitualmente en Windows? Justifica la respuesta.</p>
 <p class="r">En Windows <b>no pueden coexistir</b> <code>datos.txt</code> y <code>Datos.txt</code> en la misma carpeta de forma habitual porque NTFS/FAT son sistemas <i>case-insensitive</i> (insensibles a mayúsculas/minúsculas en la búsqueda de nombres): al intentar crear el segundo, Windows interpretará que ya existe y pedirá sobrescribirlo o renombrarlo.</p>
 <p class="q">Ejercicio 11. FAT32. Una memoria USB está formateada con FAT32. ¿Cuál es el tamaño máximo de un archivo que puede almacenar? Indica otras dos limitaciones de este sistema de archivos frente a NTFS.</p>
@@ -1738,6 +1823,33 @@ T568B: B/Naranja, Naranja, B/Verde, Azul, B/Azul, Verde, B/Marrón, Marrón.</p>
 <p class="r">Comandos:<br><code>sudo mkdir -p /mnt/practica</code><br><code>sudo mount /dev/sdb1 /mnt/practica</code><br><code>sudo mkdir -p /mnt/practica/entregas</code><br><code>printf 'Práctica de discos Ubuntu ASIR\n' | sudo tee /mnt/practica/entregas/resultado.txt</code><br><code>findmnt /mnt/practica</code><br><code>df -hT /mnt/practica</code><br><code>cd ~</code><br><code>sync</code><br><code>sudo umount /mnt/practica</code><br><code>findmnt /mnt/practica</code> (no devuelve salida al estar ya desmontado)</p>
 <p class="q">Misión 5. Automatiza con fstab</p>
 <p class="r">Comandos:<br><code>cat /etc/fstab</code> (localizar entradas de /, /boot/efi y swap)<br><code>swapon --show</code> (comprobar swap activa)<br><code>sudo blkid /dev/sdb1</code> (copiar el UUID real de /dev/sdb1)<br><code>sudo cp /etc/fstab /etc/fstab.bak</code><br><code>sudoedit /etc/fstab</code><br>Línea añadida en <code>/etc/fstab</code> (sustituyendo por el UUID real obtenido):<br><code>UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx  /mnt/practica  ext4  defaults,nofail  0  2</code><br>Validación y prueba segura sin reiniciar:<br><code>sudo findmnt --verify</code><br><code>sudo mount -a</code><br><code>findmnt /mnt/practica</code></p>
+</section>
+<section id="ie-12"><h2>Criterio E · Bloque Windows (RAID 1 por software)</h2>
+<p class="q">1. Añadir dos discos a la máquina virtual (o eliminar particiones de prueba).</p>
+<p class="r">Añadir dos discos virtuales vacíos del mismo tamaño (ej. 20 GB cada uno) en la configuración de la VM. Si tenían particiones, eliminarlas desde Administración de discos (Eliminar volumen) para dejarlos como espacio No asignado.</p>
+<p class="q">2. Crear un grupo de tipo "espejo doble" con los dos discos.</p>
+<p class="r">Ir a Administrar espacios de almacenamiento → Crear un nuevo grupo y espacios de almacenamiento → seleccionar ambos discos → Crear grupo. Asignar nombre, letra, sistema de archivos <b>NTFS</b>, tipo de resistencia <b>Reflejo doble</b> (RAID 1) y tamaño máximo disponible → Crear espacio de almacenamiento.</p>
+<p class="q">3. Añadir ficheros y carpetas al nuevo volumen.</p>
+<p class="r">Abrir el Explorador de archivos, entrar en la nueva unidad (ej. <code>E:</code>) y crear carpetas y archivos de prueba.</p>
+<p class="q">4. Añadir un tercer disco al grupo y comprobar información.</p>
+<p class="r">Conectar un tercer disco virtual (sin inicializar) → Administrar espacios de almacenamiento → Cambiar configuración → Agregar unidades → seleccionar el nuevo disco, marcar Optimizar el uso de la unidad y aceptar. <b>Comprobación:</b> La capacidad del grupo aumenta y <b>toda la información previa se mantiene intacta</b>.</p>
+<p class="q">5. Quitar uno de los discos anteriores. ¿Mantiene la información?</p>
+<p class="r">Pulsar Preparar para su eliminación en uno de los discos y, cuando aparezca Listo para quitar, pulsar Quitar unidad. <b>Respuesta:</b> <b>Sí, mantiene la información intacta</b> porque los datos siguen duplicados en los otros dos discos del grupo.</p>
+<p class="q">6. Quitar otro disco para que solo quede un disco. ¿Mantiene la información?</p>
+<p class="r">Repetir la desconexión o extracción de un segundo disco dejando solo 1. <b>Respuesta:</b> En Espacios de almacenamiento <b>sí mantiene la información accesible en el último disco</b>, pero el estado del grupo pasará a <b>advertencia / capacidad reducida</b> al perder la redundancia (ya no hay espejo que proteja ante otro fallo).</p>
+<p class="q">7. Volver a añadir un disco y comprobar que funciona como espejo.</p>
+<p class="r">Agregar de nuevo el disco al grupo marcando Optimizar el uso de la unidad; el sistema sincroniza/redistribuye las copias y el estado del grupo vuelve a ser <b>Correcto / Aceptar</b> (recupera la redundancia de espejo).</p>
+<p class="q">8. Quitar el grupo. ¿Qué pasa con la información?</p>
+<p class="r">En Administrar espacios de almacenamiento, eliminar primero el espacio de almacenamiento (Eliminar) y después eliminar el grupo. <b>Respuesta:</b> <b>Se pierde toda la información y los volúmenes</b> almacenados en el grupo; los discos vuelven a aparecer vacíos y sin asignar en Administración de discos.</p>
+<p class="q">9. Eliminar los discos de la VM.</p>
+<p class="r">Apagar la máquina virtual, desvincular los tres discos virtuales en la configuración del hipervisor (VirtualBox/VMware) y borrar sus archivos (<code>.vdi</code> / <code>.vmdk</code>) del directorio de la máquina virtual.</p>
+</section>
+<section id="ie-13"><h2>Criterio E · Bloque Ubuntu / Linux (RAID)</h2>
+<p class="q">1. Añadir dos discos del mismo tamaño a la VM.</p>
+<p class="r">Conectar dos discos virtuales vacíos de igual capacidad (ej. 10 GB cada uno), iniciar Ubuntu e identificarlos con <code>lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINTS</code> (por ejemplo <code>/dev/sdb</code> y <code>/dev/sdc</code>). Crear en ambos una tabla GPT con partición de tipo <b><code>Linux RAID</code> (43)</b> usando <code>sudo fdisk /dev/sdX</code> y ejecutar <code>sudo partprobe</code>.</p>
+<p class="q">2. Crear un RAID 0 con los dos discos y comprobar el tamaño.</p>
+<p class="r"><code>sudo mdadm --create /dev/md0 --level=0 --raid-devices=2 /dev/sdb1 /dev/sdc1</code><br><code>cat /proc/mdstat</code><br><code>sudo mdadm --detail /dev/md0</code><br><code>sudo mkfs.ext4 -L RAID0_DATOS /dev/md0</code></p>
+<div class="note"><b>Aclaración:</b> el documento que me has pasado se corta aquí: solo trae estos dos ejercicios de Ubuntu y el bloque de código del segundo sin cerrar. Cuando tengas el resto, pásamelo y lo añado.</div>
 </section>
 </div>
 </main>
